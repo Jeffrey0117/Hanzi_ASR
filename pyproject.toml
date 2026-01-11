@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hanzi-asr"
+version = "0.1.0"
+description = "優化的中文語音識別引擎，基於 FunASR，專為繁體中文設計"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [
+    {name = "SpeakSlow Team", email = "speakslow@example.com"}
+]
+keywords = ["asr", "speech-recognition", "chinese", "traditional-chinese", "funasr", "nlp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+requires-python = ">=3.8"
+dependencies = [
+    "funasr>=1.0.0",
+    "modelscope>=1.0.0",
+    "torch>=1.13.0",
+    "torchaudio>=0.13.0",
+    "librosa>=0.10.0",
+    "numpy>=1.20.0",
+]
+
+[project.optional-dependencies]
+traditional = [
+    "opencc-python-reimplemented>=0.1.6",
+]
+dev = [
+    "pytest>=7.0.0",
+    "pytest-cov>=4.0.0",
+    "black>=23.0.0",
+    "isort>=5.12.0",
+]
+all = [
+    "hanzi-asr[traditional,dev]",
+]
+
+[project.urls]
+Homepage = "https://github.com/speakslow/hanzi-asr"
+Documentation = "https://github.com/speakslow/hanzi-asr#readme"
+Repository = "https://github.com/speakslow/hanzi-asr.git"
+Issues = "https://github.com/speakslow/hanzi-asr/issues"
+
+[project.scripts]
+hanzi-asr-server = "hanzi_asr.server:main"
+
+[tool.setuptools.packages.find]
+include = ["hanzi_asr*"]
+
+[tool.black]
+line-length = 100
+target-version = ["py38", "py39", "py310", "py311"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
